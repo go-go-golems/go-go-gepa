@@ -429,6 +429,12 @@ func (c *OptimizeCommand) RunIntoWriter(ctx context.Context, parsedValues *value
 	return finalizeRun(nil)
 }
 
+func gepaCobraOptions() []cli.CobraOption {
+	return []cli.CobraOption{
+		cli.WithParserConfig(cli.CobraParserConfig{AppName: "pinocchio"}),
+	}
+}
+
 func main() {
 	err := clay.InitGlazed("pinocchio", rootCmd)
 	cobra.CheckErr(err)
@@ -440,13 +446,13 @@ func main() {
 	optCmd, err := NewOptimizeCommand()
 	cobra.CheckErr(err)
 
-	command, err := cli.BuildCobraCommand(optCmd)
+	command, err := cli.BuildCobraCommand(optCmd, gepaCobraOptions()...)
 	cobra.CheckErr(err)
 	rootCmd.AddCommand(command)
 
 	evalCmd, err := NewEvalCommand()
 	cobra.CheckErr(err)
-	command2, err := cli.BuildCobraCommand(evalCmd)
+	command2, err := cli.BuildCobraCommand(evalCmd, gepaCobraOptions()...)
 	cobra.CheckErr(err)
 	rootCmd.AddCommand(command2)
 
@@ -456,7 +462,7 @@ func main() {
 	}
 	datasetGenerateCmd, err := NewDatasetGenerateCommand()
 	cobra.CheckErr(err)
-	datasetGenerateCobraCmd, err := cli.BuildCobraCommand(datasetGenerateCmd)
+	datasetGenerateCobraCmd, err := cli.BuildCobraCommand(datasetGenerateCmd, gepaCobraOptions()...)
 	cobra.CheckErr(err)
 	datasetCmd.AddCommand(datasetGenerateCobraCmd)
 	rootCmd.AddCommand(datasetCmd)
@@ -467,7 +473,7 @@ func main() {
 	}
 	candidateRunCmd, err := NewCandidateRunCommand()
 	cobra.CheckErr(err)
-	candidateRunCobraCmd, err := cli.BuildCobraCommand(candidateRunCmd)
+	candidateRunCobraCmd, err := cli.BuildCobraCommand(candidateRunCmd, gepaCobraOptions()...)
 	cobra.CheckErr(err)
 	candidateCmd.AddCommand(candidateRunCobraCmd)
 	rootCmd.AddCommand(candidateCmd)
