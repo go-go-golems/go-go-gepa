@@ -436,7 +436,9 @@ func gepaCobraOptions() []cli.CobraOption {
 }
 
 func main() {
-	err := clay.InitGlazed("pinocchio", rootCmd)
+	// Keep the legacy Pinocchio Glazed initialization so existing PINOCCHIO_* profile
+	// environment/config parsing remains intact for this runner.
+	err := clay.InitGlazed("pinocchio", rootCmd) //nolint:staticcheck
 	cobra.CheckErr(err)
 
 	helpSystem := help.NewHelpSystem()

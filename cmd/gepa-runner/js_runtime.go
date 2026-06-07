@@ -50,7 +50,7 @@ func newJSRuntime(scriptRoot string) (*jsRuntime, error) {
 	// Register geppetto native module.
 	gp.Register(reg, gp.Options{
 		RuntimeOwner: runner,
-		Logger: zerolog.New(zerolog.NewConsoleWriter()),
+		Logger:       zerolog.New(zerolog.NewConsoleWriter()),
 	})
 	registerGepaPluginsModule(reg)
 
