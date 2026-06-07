@@ -35,7 +35,7 @@ type RunResult struct {
 	DBWrite        WriteResult
 }
 
-func RunWithRuntime(ctx context.Context, vm *goja.Runtime, runner runtimeowner.Runner, req *require.RequireModule, input RunInput) (*RunResult, error) {
+func RunWithRuntime(ctx context.Context, vm *goja.Runtime, runner runtimeowner.RuntimeOwner, req *require.RequireModule, input RunInput) (*RunResult, error) {
 	scriptPath := strings.TrimSpace(input.ScriptPath)
 	configPath := strings.TrimSpace(input.ConfigPath)
 	if scriptPath == "" {
