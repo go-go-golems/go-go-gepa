@@ -17,7 +17,7 @@ func newTestRunner(t *testing.T) (*eventloop.EventLoop, runtimeowner.RuntimeOwne
 	loop := eventloop.NewEventLoop()
 	go loop.Start()
 	vm := goja.New()
-	runner := runtimeowner.NewRunner(vm, loop, runtimeowner.Options{
+	runner := runtimeowner.NewRuntimeOwner(vm, loop, runtimeowner.Options{
 		Name:          "jsbridge-test",
 		RecoverPanics: true,
 	})
