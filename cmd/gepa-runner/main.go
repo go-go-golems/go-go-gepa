@@ -440,17 +440,13 @@ func main() {
 	optCmd, err := NewOptimizeCommand()
 	cobra.CheckErr(err)
 
-	command, err := cli.BuildCobraCommand(optCmd,
-		cli.WithCobraMiddlewaresFunc(geppettosections.GetCobraCommandGeppettoMiddlewares),
-	)
+	command, err := cli.BuildCobraCommand(optCmd)
 	cobra.CheckErr(err)
 	rootCmd.AddCommand(command)
 
 	evalCmd, err := NewEvalCommand()
 	cobra.CheckErr(err)
-	command2, err := cli.BuildCobraCommand(evalCmd,
-		cli.WithCobraMiddlewaresFunc(geppettosections.GetCobraCommandGeppettoMiddlewares),
-	)
+	command2, err := cli.BuildCobraCommand(evalCmd)
 	cobra.CheckErr(err)
 	rootCmd.AddCommand(command2)
 
@@ -460,9 +456,7 @@ func main() {
 	}
 	datasetGenerateCmd, err := NewDatasetGenerateCommand()
 	cobra.CheckErr(err)
-	datasetGenerateCobraCmd, err := cli.BuildCobraCommand(datasetGenerateCmd,
-		cli.WithCobraMiddlewaresFunc(geppettosections.GetCobraCommandGeppettoMiddlewares),
-	)
+	datasetGenerateCobraCmd, err := cli.BuildCobraCommand(datasetGenerateCmd)
 	cobra.CheckErr(err)
 	datasetCmd.AddCommand(datasetGenerateCobraCmd)
 	rootCmd.AddCommand(datasetCmd)
@@ -473,9 +467,7 @@ func main() {
 	}
 	candidateRunCmd, err := NewCandidateRunCommand()
 	cobra.CheckErr(err)
-	candidateRunCobraCmd, err := cli.BuildCobraCommand(candidateRunCmd,
-		cli.WithCobraMiddlewaresFunc(geppettosections.GetCobraCommandGeppettoMiddlewares),
-	)
+	candidateRunCobraCmd, err := cli.BuildCobraCommand(candidateRunCmd)
 	cobra.CheckErr(err)
 	candidateCmd.AddCommand(candidateRunCobraCmd)
 	rootCmd.AddCommand(candidateCmd)

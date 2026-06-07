@@ -78,3 +78,16 @@ logcopter-generate:
 .PHONY: logcopter-check
 logcopter-check:
 	GOWORK=off go tool logcopter-gen -area-prefix go-go-golems.go-go-gepa -strip-prefix github.com/go-go-golems/go-go-gepa -check ./cmd/... ./pkg/...
+
+.PHONY: bump-go-go-golems
+bump-go-go-golems:
+	@deps="$$(awk '/^require[[:space:]]+github\.com\/go-go-golems\// { print $$2 } /^[[:space:]]*github\.com\/go-go-golems\// { print $$1 }' go.mod | sort -u)"; \
+	if [ -z "$$deps" ]; then \
+		echo "No github.com/go-go-golems dependencies in go.mod"; \
+	else \
+		echo "Bumping go-go-golems dependencies:"; \
+		echo "$$deps"; \
+		for dep in $$deps; do GOWORK=off go get "$${dep}@latest"; done; \
+	fi
+	GOWORK=off go mod tidy
+

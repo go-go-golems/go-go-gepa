@@ -12,7 +12,7 @@ import (
 	"github.com/go-go-golems/go-go-goja/pkg/runtimeowner"
 )
 
-func newTestRunner(t *testing.T) (*eventloop.EventLoop, runtimeowner.Runner) {
+func newTestRunner(t *testing.T) (*eventloop.EventLoop, runtimeowner.RuntimeOwner) {
 	t.Helper()
 	loop := eventloop.NewEventLoop()
 	go loop.Start()

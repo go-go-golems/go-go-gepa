@@ -46,13 +46,13 @@ type RNG interface {
 
 type Plugin struct {
 	vm         *goja.Runtime
-	runner     runtimeowner.Runner
+	runner     runtimeowner.RuntimeOwner
 	meta       PluginMeta
 	instance   *goja.Object
 	generateFn goja.Callable
 }
 
-func LoadPlugin(vm *goja.Runtime, runner runtimeowner.Runner, req *require.RequireModule, absScriptPath string, hostContext map[string]any) (*Plugin, PluginMeta, error) {
+func LoadPlugin(vm *goja.Runtime, runner runtimeowner.RuntimeOwner, req *require.RequireModule, absScriptPath string, hostContext map[string]any) (*Plugin, PluginMeta, error) {
 	if vm == nil || req == nil {
 		return nil, PluginMeta{}, errors.New("dataset generator loader: runtime is nil")
 	}

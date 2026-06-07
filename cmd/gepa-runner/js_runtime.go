@@ -17,7 +17,7 @@ type jsRuntime struct {
 
 	loop   *eventloop.EventLoop
 	vm     *goja.Runtime
-	runner runtimeowner.Runner
+	runner runtimeowner.RuntimeOwner
 
 	reg    *require.Registry
 	reqMod *require.RequireModule
@@ -32,7 +32,7 @@ func newJSRuntime(scriptRoot string) (*jsRuntime, error) {
 	go loop.Start()
 
 	vm := goja.New()
-	runner := runtimeowner.NewRunner(vm, loop, runtimeowner.Options{
+	runner := runtimeowner.NewRuntimeOwner(vm, loop, runtimeowner.Options{
 		Name:          "gepa-runner",
 		RecoverPanics: true,
 	})
@@ -49,7 +49,7 @@ func newJSRuntime(scriptRoot string) (*jsRuntime, error) {
 
 	// Register geppetto native module.
 	gp.Register(reg, gp.Options{
-		Runner: runner,
+		RuntimeOwner: runner,
 		Logger: zerolog.New(zerolog.NewConsoleWriter()),
 	})
 	registerGepaPluginsModule(reg)
