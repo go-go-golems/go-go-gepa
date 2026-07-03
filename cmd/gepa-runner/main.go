@@ -21,6 +21,7 @@ import (
 	help_cmd "github.com/go-go-golems/glazed/pkg/help/cmd"
 	runnerdoc "github.com/go-go-golems/go-go-gepa/cmd/gepa-runner/doc"
 	gepaopt "github.com/go-go-golems/go-go-gepa/pkg/optimizer/gepa"
+	pinocchiocmds "github.com/go-go-golems/pinocchio/pkg/cmds"
 	"github.com/pkg/errors"
 	"github.com/rs/zerolog/log"
 	"github.com/spf13/cobra"
@@ -442,7 +443,7 @@ func main() {
 	cobra.CheckErr(err)
 
 	command, err := cli.BuildCobraCommand(optCmd,
-		cli.WithCobraMiddlewaresFunc(geppettosections.GetCobraCommandGeppettoMiddlewares),
+		cli.WithCobraMiddlewaresFunc(pinocchiocmds.GetPinocchioCommandMiddlewares),
 	)
 	cobra.CheckErr(err)
 	rootCmd.AddCommand(command)
@@ -450,7 +451,7 @@ func main() {
 	evalCmd, err := NewEvalCommand()
 	cobra.CheckErr(err)
 	command2, err := cli.BuildCobraCommand(evalCmd,
-		cli.WithCobraMiddlewaresFunc(geppettosections.GetCobraCommandGeppettoMiddlewares),
+		cli.WithCobraMiddlewaresFunc(pinocchiocmds.GetPinocchioCommandMiddlewares),
 	)
 	cobra.CheckErr(err)
 	rootCmd.AddCommand(command2)
@@ -462,7 +463,7 @@ func main() {
 	datasetGenerateCmd, err := NewDatasetGenerateCommand()
 	cobra.CheckErr(err)
 	datasetGenerateCobraCmd, err := cli.BuildCobraCommand(datasetGenerateCmd,
-		cli.WithCobraMiddlewaresFunc(geppettosections.GetCobraCommandGeppettoMiddlewares),
+		cli.WithCobraMiddlewaresFunc(pinocchiocmds.GetPinocchioCommandMiddlewares),
 	)
 	cobra.CheckErr(err)
 	datasetCmd.AddCommand(datasetGenerateCobraCmd)
@@ -475,7 +476,7 @@ func main() {
 	candidateRunCmd, err := NewCandidateRunCommand()
 	cobra.CheckErr(err)
 	candidateRunCobraCmd, err := cli.BuildCobraCommand(candidateRunCmd,
-		cli.WithCobraMiddlewaresFunc(geppettosections.GetCobraCommandGeppettoMiddlewares),
+		cli.WithCobraMiddlewaresFunc(pinocchiocmds.GetPinocchioCommandMiddlewares),
 	)
 	cobra.CheckErr(err)
 	candidateCmd.AddCommand(candidateRunCobraCmd)

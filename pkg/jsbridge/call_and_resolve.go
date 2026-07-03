@@ -16,7 +16,7 @@ const DefaultPromiseTimeout = 10 * time.Minute
 type CallAndResolveOptions struct {
 	Op             string
 	VM             *goja.Runtime
-	Runner         runtimeowner.Runner
+	Runner         runtimeowner.RuntimeOwner
 	DefaultTimeout time.Duration
 }
 
